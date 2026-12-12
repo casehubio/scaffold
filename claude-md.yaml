@@ -1,16 +1,19 @@
-name: scaffold
+name: casehub-scaffold
+repo_key: scaffold
 github: casehubio/scaffold
 work_tracking: true
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+project_type: java
 routing:
 - artifact: adr
   destination: project
-  notes: '`docs/adr/` — promoted at epic close'
+  notes: "`docs/adr/` — promoted at epic close"
 - artifact: specs
   destination: project
-  notes: '`docs/specs/` — promoted at epic close'
+  notes: "`docs/specs/` — promoted at epic close"
 - artifact: blog
   destination: project
-  notes: '`docs/blog/` — promoted at work end'
+  notes: "`docs/blog/` — promoted at work end"
 - artifact: plans
   destination: workspace
   notes: stay permanently
@@ -22,14 +25,27 @@ routing:
   notes: stay permanently
 - artifact: handover
   destination: workspace
+documentation_index:
+- topic: Module structure
+  document: docs/guides/contributor-guide.md
+  section: §Module Structure
+- topic: Architecture
+  document: docs/guides/contributor-guide.md
+  section: §Architecture
+- topic: Test conventions
+  document: docs/guides/contributor-guide.md
+  section: §Test Conventions
+- topic: Quick start
+  document: docs/guides/consumer-guide.md
+  section: §Quick Start
+- topic: Platform dependencies
+  document: docs/guides/consumer-guide.md
+  section: §Platform Dependencies
 build:
   commands:
-  - 'mvn --batch-mode install                               # full build (backend + web console)'
-  - 'mvn --batch-mode install -DskipTests                   # skip tests'
-  - 'mvn --batch-mode install -pl scaffold-backend -am -DskipTests  # backend only'
+  - "mvn --batch-mode install                               # full build (backend + web console)"
+  - "mvn --batch-mode install -DskipTests                   # skip tests"
+  - "mvn --batch-mode install -pl scaffold-backend -am -DskipTests  # backend only"
   notes:
-  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
-  - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
-  - '**Podman prerequisite:** Dev services require Podman running — `podman machine start`.'
-repo_key: scaffold
-project_type: java
+  - "**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`"
+  - "**Podman prerequisite:** Dev services require Podman running — `podman machine start`."

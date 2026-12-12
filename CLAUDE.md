@@ -5,7 +5,7 @@
 
 # CLAUDE.md
 
-**Name:** scaffold
+**Name:** casehub-scaffold
 
 ## CaseHub Platform Context
 
@@ -50,6 +50,7 @@ CI syncs local guides into parent's copies automatically.
 ## Project Type
 
 **Type:** java
+**Stack:** Java 21 (on Java 26 JVM), Quarkus 3.39.3
 
 ---
 
@@ -77,6 +78,18 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 
 ---
 
+## Documentation Index
+
+| Topic | Document | Section |
+|-------|----------|---------|
+| Module structure | `docs/guides/contributor-guide.md` | §Module Structure |
+| Architecture | `docs/guides/contributor-guide.md` | §Architecture |
+| Test conventions | `docs/guides/contributor-guide.md` | §Test Conventions |
+| Quick start | `docs/guides/consumer-guide.md` | §Quick Start |
+| Platform dependencies | `docs/guides/consumer-guide.md` | §Platform Dependencies |
+
+---
+
 ## Build & Test
 
 ```bash
@@ -84,8 +97,6 @@ mvn --batch-mode install                               # full build (backend + w
 mvn --batch-mode install -DskipTests                   # skip tests
 mvn --batch-mode install -pl scaffold-backend -am -DskipTests  # backend only
 ```
-
-**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
 
 **GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`
 
