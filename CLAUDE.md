@@ -1,13 +1,24 @@
+<!-- GENERATED FILE — do not edit directly.
+     Edit claude-md.yaml in this repo + platform.yaml in parent,
+     then run: python3 ../parent/docs/claude-md/generate.py
+     Source: docs/claude-md/template.md + platform.yaml + claude-md.yaml -->
+
 # CLAUDE.md
 
 **Name:** scaffold
 
 ## CaseHub Platform Context
 
-This repo is one of 31 in the CaseHub platform — a multi-repo Quarkus/Java
-infrastructure stack for accountable multi-agent AI systems. You are working
-in ONE repo. Other repos own adjacent capabilities. Before designing anything,
-check what already exists and where boundaries are.
+**This repo:** Application scaffold template
+
+**CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
+Four tiers:
+- **Foundation:** platform, ledger, work, qhorus, eidos, neocortex, connectors, worker, ras, desiredstate, iot, pages, mosaic
+- **Orchestration:** engine
+- **Integration:** agency, claudony, workers, openclaw, ops, chat-app, casehub-langchain4j
+- **Applications:** aml, clinical, devtown, life, drafthouse, quarkmind, soc, fsitrading, scaffold
+
+This repo sits in the **applications** tier.
 
 **Pre-release discipline:**
 - Best design is paramount — APIs can change across repos. No backward compatibility constraints.
@@ -40,15 +51,6 @@ CI syncs local guides into parent's copies automatically.
 
 **Type:** java
 
-## Repository Role
-
-Deployable microservice for running CaseHub's goal-driven coordination engine —
-shared context, autonomous workers, milestones, goals, and event-driven execution.
-Standalone Quarkus application with REST endpoints wrapping `casehub-engine`.
-
-**GitHub:** casehubio/scaffold
-**Tier:** Integration
-
 ---
 
 ## Work Tracking
@@ -56,22 +58,22 @@ Standalone Quarkus application with REST endpoints wrapping `casehub-engine`.
 **Issue tracking:** enabled
 **Repository:** casehubio/scaffold
 
-All commits reference an issue: `Refs #N` or `Closes #N`. Before implementation,
-create an epic + child issues or confirm an existing issue.
+All commits reference an issue — `Refs #N` or `Closes #N`. Before implementation,
+check for an active issue. If none, run issue-workflow Phase 1 first.
 
 ---
 
 ## Routing
 
-| Artifact   | Destination | Notes |
-|------------|-------------|-------|
-| adr        | project     | `docs/adr/` — promoted at epic close |
-| specs      | project     | `docs/specs/` — promoted at epic close |
-| blog       | project     | `docs/blog/` — promoted at work end |
-| plans      | workspace   | stay permanently |
-| design     | workspace   | epic journal stays permanently |
-| snapshots  | workspace   | stay permanently |
-| handover   | workspace   | |
+| Artifact | Destination | Notes |
+|----------|-------------|-------|
+| adr | project | `docs/adr/` — promoted at epic close |
+| specs | project | `docs/specs/` — promoted at epic close |
+| blog | project | `docs/blog/` — promoted at work end |
+| plans | workspace | stay permanently |
+| design | workspace | epic journal stays permanently |
+| snapshots | workspace | stay permanently |
+| handover | workspace |  |
 
 ---
 
@@ -89,12 +91,14 @@ mvn --batch-mode install -pl scaffold-backend -am -DskipTests  # backend only
 
 **Podman prerequisite:** Dev services require Podman running — `podman machine start`.
 
+**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
+
 ---
 
 ## IntelliJ MCP Tools
 
-Two servers available: `mcp__intellij__*` and `mcp__intellij-index__*`. Prefer
-IntelliJ over Bash for all code navigation. Check availability at session start.
+Two servers available: `mcp__intellij__*` and `mcp__intellij-index__*`. Prefer IntelliJ over Bash for all code navigation. Check availability at session start.
+
 
 ---
 
