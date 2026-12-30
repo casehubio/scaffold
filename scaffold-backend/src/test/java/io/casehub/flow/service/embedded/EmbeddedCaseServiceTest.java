@@ -3,7 +3,7 @@ package io.casehub.flow.service.embedded;
 import io.casehub.api.engine.rest.EngineCaseApi;
 import io.casehub.api.model.CaseStatus;
 import io.casehub.api.view.CaseInstanceView;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.api.view.CasePage;
 import io.casehub.api.view.PlanItemView;
 import io.casehub.flow.service.CaseDetail;
